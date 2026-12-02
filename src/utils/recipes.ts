@@ -3050,11 +3050,11 @@ export const recipes = [
     image: "no image found",
     type: ["Sauce"],
     ingredients: [
-      "2 tbsp butter",
-      "2 tbsp flour",
-      "1 c milk",
-      "1/2 tsp salt",
-      "6 oz shredded cheese",
+      "1 tbsp butter",
+      "1 tbsp flour",
+      "1/3 c milk",
+      "1/4 tsp salt",
+      "3 oz shredded cheese",
     ],
     steps: [
       "On low heat melt butter in a sauce pan",
