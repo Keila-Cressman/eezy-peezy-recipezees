@@ -328,7 +328,7 @@ export const recipes = [
       "1/4 tsp almond extract",
       "2/3 c agave",
       "3/4 c brown sugar",
-      "2 tbsp cinnamon",
+      "1 tbsp cinnamon",
     ],
     steps: [
       "In a the stand mixer bowl whisk flour and salt",
