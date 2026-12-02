@@ -1041,7 +1041,7 @@ export const recipes = [
   {
     name: "Sourdough Pizza(2-12 inch)",
     image: "../images/pizza_crust.jpg",
-    type: ["Bakery"],
+    type: ["Main"],
     ingredients: [
       "450 g hard white flour",
       "225 g sourdough starter",
