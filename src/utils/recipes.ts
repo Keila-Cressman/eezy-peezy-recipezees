@@ -1039,7 +1039,7 @@ export const recipes = [
     ],
   },
   {
-    name: "Pizza Crust(2-12 inch)",
+    name: "Sourdough Pizza(2-12 inch)",
     image: "../images/pizza_crust.jpg",
     type: ["Bakery"],
     ingredients: [
