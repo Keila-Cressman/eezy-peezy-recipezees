@@ -148,6 +148,15 @@ export function SideNav({ onClick }: SideNavProps) {
           selected === "Random Dish Selector" && "bg-blue-500 text-white"
         )}
       />
+      <NavButton
+        title="Future Recipe Ideas"
+        recipeType="None"
+        onClick={() => handleClick("Future Recipe Ideas")}
+        className={cn(
+          "rounded bg-blue-100 hover:bg-blue-300",
+          selected === "Future Recipe Ideas" && "bg-blue-500 text-white"
+        )}
+      />
     </div>
   )
 }
