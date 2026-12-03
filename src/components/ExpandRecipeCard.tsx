@@ -1,6 +1,7 @@
 import { ReturnIcon } from "../icons/ReturnIcon"
 import { cn } from "../utils/cn"
 import { recipes } from "../utils/recipes"
+import {newRecipes} from "../utils/newRecipes"
 
 export type expandedRecipeCardProps = {
   recipeSelectedName: string
@@ -9,6 +10,7 @@ export type expandedRecipeCardProps = {
 }
 
 export function ExpandRecipeCard({
+  // add if using normal recipes or new recipes then pass it in from RecipeCard
   recipeSelectedName,
   onClose,
   className,

@@ -1,13 +1,20 @@
 export const newRecipes = [
   {
-    name: "test",
+    name: "Cornbreadd",
     image: "no image found",
-    type: ["Main", "Breakfast", "Holiday_Thanksgiving", "Holiday_Christmas",
-  "Dessert", "Bakery", "Misc", "Drink", "Side", "Sauce", "Jam"],
+    type: ["Dessert", "Side"],
     ingredients: [
+      "1 1/2 c cornmeal",
+      "1 1/2 c hard white flour",
+      "1 1/4 c white sugar",
+      "1 tbsp baking powder",
+      "3 eggs",
+      "1 1/2 c melted butter",
+      "1 1/4 c warm milk",
+      "4 1/2 tbsp honey",
+      "1/2 tbsp vanilla",
     ],
-    steps: [
-    ],
+    steps: [],
   },
   // {
   //   name: "",
