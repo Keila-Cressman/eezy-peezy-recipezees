@@ -6,6 +6,7 @@ import { RandomDishSelector } from "./RandomDishSelector"
 import { Recipe } from "./RecipeCard"
 import { SideNav } from "./SideNav"
 import SummaryView from "./SummaryView"
+import { FutureRecipeIdeas } from "./FutureRecipeIdeas"
 
 export default function Home() {
   const fullRecipes = recipes as []
@@ -14,6 +15,7 @@ export default function Home() {
     { image: string; name: string }[]
   >([])
   const [expandRecipeMobile, setExpandRecipeMobile] = useState(false)
+  const [buttonSelected, setButtonSelected] = useState("")
 
   useEffect(() => {
     if (currRecipe.length === 0) {
@@ -43,16 +45,17 @@ export default function Home() {
       {!expandRecipeMobile && (
         <>
           <SideNav
-            onClick={(recipeType: string) =>
+            onClick={(recipeType: string) =>{
               buttonSelection(fullRecipes, recipeType)
-            }
+              setButtonSelected(recipeType)
+            }}
           />
           <div className="border-blue-200 border flex" />
         </>
       )}
 
-      {currRecipe.length === 0 ? (
-        <RandomDishSelector />
+      {currRecipe.length === 0  ? (
+        buttonSelected === "Random Dish Selector" ? <RandomDishSelector /> : <FutureRecipeIdeas/>
       ) : (
         <SummaryView
           currRecipe={currRecipe as Recipe}

@@ -1,9 +1,10 @@
 import { ReturnIcon } from "../icons/ReturnIcon"
 import { cn } from "../utils/cn"
 import { recipes } from "../utils/recipes"
+import {newRecipes} from "../utils/newRecipes"
 
 export type expandedRecipeCardMobileProps = {
-  recipeSelectedName: string
+  recipeSelectedName: { selectedName:string,isNewRecipe:boolean}
   onClose: () => void
   expandForMobile?: (open: boolean) => void
   className?: string
@@ -16,11 +17,12 @@ export function ExpandRecipeCardMobile({
   className,
 }: expandedRecipeCardMobileProps) {
   expandForMobile && expandForMobile(true)
+  const recipeList = recipeSelectedName.isNewRecipe ? newRecipes : recipes
 
   return (
       <div className={cn("w-full h-full bg-gray-50")}>
         <div className={cn("flex justify-between items-center pb-5")}>
-          <div className={cn("text-2xl")}>{recipeSelectedName}</div>
+          <div className={cn("text-2xl")}>{recipeSelectedName.selectedName}</div>
           <button
             type="button"
             onClick={() => {
@@ -35,10 +37,10 @@ export function ExpandRecipeCardMobile({
 
         <div className={cn("flex-row gap-10 block pt-5")}>
           <div className={cn("pb-4")}>
-            {recipes.map((recipe) => {
+            {recipeList.map((recipe) => {
               if (
                 recipe &&
-                recipe.name === recipeSelectedName &&
+                recipe.name === recipeSelectedName.selectedName &&
                 recipe.ingredients
               ) {
                 return (
@@ -57,10 +59,10 @@ export function ExpandRecipeCardMobile({
           </div>
 
           <div>
-            {recipes.map((recipe) => {
+            {recipeList.map((recipe) => {
               if (
                 recipe &&
-                recipe.name === recipeSelectedName &&
+                recipe.name === recipeSelectedName.selectedName &&
                 recipe.steps
               ) {
                 return (
