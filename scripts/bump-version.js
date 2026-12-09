@@ -1,7 +1,20 @@
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 const root = path.resolve(__dirname, "..");
+const branch = process.env.GITHUB_REF
+  ? process.env.GITHUB_REF.replace(/^refs\/heads\//, "")
+  : execFileSync("git", ["branch", "--show-current"], {
+      cwd: root,
+      encoding: "utf8",
+    }).trim();
+
+if (process.env.npm_lifecycle_event !== "predeploy" || branch !== "master") {
+  console.log("Skipping version update outside a master branch deployment");
+  process.exit(0);
+}
+
 const packagePath = path.join(root, "package.json");
 const lockPath = path.join(root, "package-lock.json");
 const packageJson = JSON.parse(fs.readFileSync(packagePath, "utf8"));
