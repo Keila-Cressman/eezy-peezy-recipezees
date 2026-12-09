@@ -21,6 +21,25 @@ export const newRecipes = [
       "Bake for 45 min",
     ],
   },
+  {
+    name: "Grilled jalapeno poppers",
+    image: "no image found",
+    type: ["Main", "Side"],
+    ingredients: [
+      "6 jalapenos - halved",
+      "12 strips of bacon",
+      "8 oz cream cheese",
+      "8 oz cheddar cheese shredded",
+    ],
+    steps: [
+      "Mix together cream cheese and cheddar cheese",
+      "Fill each jalapeno with filling",
+      "Wrap each with 1 strip of bacon",
+      "Pin bacon down with toothpicks",
+      "Grill on fire for 20 minutes",
+      "Move to part of grill without fire to crisp bacon for 5 min",
+    ],
+  },
   // {
   //   name: "",
   //   image: "no image found",
