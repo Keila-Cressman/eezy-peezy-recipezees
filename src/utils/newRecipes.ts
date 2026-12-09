@@ -1,6 +1,6 @@
 export const newRecipes = [
   {
-    name: "Cornbreadd",
+    name: "Cornbread",
     image: "no image found",
     type: ["Dessert", "Side"],
     ingredients: [
@@ -14,7 +14,12 @@ export const newRecipes = [
       "4 1/2 tbsp honey",
       "1/2 tbsp vanilla",
     ],
-    steps: [],
+    steps: [
+      "Set oven to 350F",
+      "Mix all the ingredients",
+      "Butter dish you will be baking in",
+      "Bake for 45 min",
+    ],
   },
   // {
   //   name: "",

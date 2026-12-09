@@ -32,6 +32,7 @@ export default function RecipeCard({
   const isMobile = useMobileSize()
   const [openRecipeCard, setOpenRecipeCard] = useState(false)
   const [selectRecipe, setSelectRecipe] = useState("")
+  const [fromNewRecipes, setFromNewRecipes] = useState(false)
   const lowerCase = (str: string): string => {
     return str.toLowerCase()
   }
@@ -107,21 +108,23 @@ export default function RecipeCard({
       {openRecipeCard && (
         <div className="w-full h-full">
           {!isMobile ? <ExpandRecipeCard
-            recipeSelectedName={selectRecipe}
+            recipeSelectedName={{ selectedName: selectRecipe, isNewRecipe: fromNewRecipes }}
             onClose={() => {
               setOpenRecipeCard(false)
               if (recipeExpanded) {
                 recipeExpanded(false)
+                setFromNewRecipes(false)
               }
             }}
             className={className?.expandedCard}
           /> :
           <ExpandRecipeCardMobile
-            recipeSelectedName={selectRecipe}
+            recipeSelectedName={{ selectedName: selectRecipe, isNewRecipe: fromNewRecipes }}
             onClose={() => {
               setOpenRecipeCard(false)
               if (recipeExpanded) {
                 recipeExpanded(false)
+                setFromNewRecipes(false)
               }
               expandForMobile && expandForMobile(false)
             }}
@@ -171,6 +174,7 @@ export default function RecipeCard({
                 setSelectRecipe(recipe.name)
                 if (recipeExpanded) {
                   recipeExpanded(true)
+                  setFromNewRecipes(true)
                 }
               }}
               className=" bg-blue-100 rounded-xl w-full p-2"

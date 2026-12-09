@@ -4,24 +4,24 @@ import { recipes } from "../utils/recipes"
 import {newRecipes} from "../utils/newRecipes"
 
 export type expandedRecipeCardProps = {
-  recipeSelectedName: string
+  recipeSelectedName: { selectedName:string,isNewRecipe:boolean}
   onClose: () => void
   className?: string
 }
 
 export function ExpandRecipeCard({
-  // add if using normal recipes or new recipes then pass it in from RecipeCard
   recipeSelectedName,
   onClose,
   className,
 }: expandedRecipeCardProps) {
+  const recipeList = recipeSelectedName.isNewRecipe ? newRecipes : recipes
   return (
     <div className="w-full">
       <div
         className={cn("w-full h-full bg-gray-50 divide-y-2 divide-blue-200")}
       >
         <div className={cn("flex items-center pb-5")}>
-          <p className={cn("flex-auto text-6xl")}>{recipeSelectedName}</p>
+          <p className={cn("flex-auto text-6xl")}>{recipeSelectedName.selectedName}</p>
           <button
             type="button"
             onClick={() => {
@@ -35,10 +35,10 @@ export function ExpandRecipeCard({
 
         <div className={cn("flex flex-row gap-10 pt-5")}>
           <div className={cn("pb-10")}>
-            {recipes.map((recipe) => {
+            {recipeList.map((recipe) => {
               if (
                 recipe &&
-                recipe.name === recipeSelectedName &&
+                recipe.name === recipeSelectedName.selectedName &&
                 recipe.ingredients
               ) {
                 return (
@@ -57,10 +57,10 @@ export function ExpandRecipeCard({
           </div>
 
           <div>
-            {recipes.map((recipe) => {
+            {recipeList.map((recipe) => {
               if (
                 recipe &&
-                recipe.name === recipeSelectedName &&
+                recipe.name === recipeSelectedName.selectedName &&
                 recipe.steps
               ) {
                 return (
