@@ -3092,6 +3092,26 @@ export const recipes = [
       "Bake for 10 min",
     ],
   },
+  {
+    name: "Sourdough Pasta",
+    image: "no image found",
+    type: ["Main", "Side"],
+    ingredients: [
+      "100 g sourdough starter",
+      "1 c soft white flour",
+      "1 egg",
+      "3 tbsp salt",
+    ],
+    steps: [
+      "Pour flour onto counter and create a well in the center",
+      "Add egg and starter to well and scramble while slowly adding in the flour",
+      "Knead dough for 5 min or until smooth",
+      "Cover at room temp for 1 hr",
+      "Shape dough into desired pasta shape",
+      "Bring water to a boil in a large pot and add salt",
+      "Boil pasta for 3 min",
+    ],
+  },
   // {
   //   name: "",
   //   image: "no image found",
