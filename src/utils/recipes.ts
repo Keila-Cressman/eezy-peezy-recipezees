@@ -2721,6 +2721,7 @@ export const recipes = [
       "In a small cup combine egg yolk and water",
       "Brush egg wash on pretzels and sprinkle with salt",
       "Bake 17 minutes until golden brown",
+      "***From frozen: Bake 350F for 10 min",
     ],
   },
   {
