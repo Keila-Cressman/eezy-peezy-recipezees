@@ -3058,8 +3058,8 @@ export const recipes = [
     type: ["Sauce"],
     ingredients: [
       "1 tbsp butter",
-      "1 tbsp flour",
-      "1/3 c milk",
+      "1 tbsp soft white flour",
+      "1/2 c milk",
       "1/4 tsp salt",
       "3 oz shredded cheese",
     ],
